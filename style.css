@@ -1,0 +1,265 @@
+/* --- Variables y Estilos Globales --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Nueva paleta: "Obsidiana y Platino" */
+    --bg-color: #0B0B0F;
+    --surface-color: #141418;
+    --text-primary-color: #E5E5E5;
+    --text-secondary-color: #8D8D8D;
+    --accent-color: #0db9bf; /* Cian Neón (solo para acentos sutiles) */
+    --accent-color-rgb: 0, 246, 255;
+    --font-family: 'Poppins', sans-serif;
+    --transition-speed: 0.4s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+    cursor: none; /* Ocultar el cursor por defecto */
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-primary-color);
+    overflow-x: hidden;
+}
+
+/* --- Cursor Personalizado --- */
+.cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.cursor.hovered {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(var(--accent-color-rgb), 0.2);
+}
+
+/* --- Scrollbar Personalizado --- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--surface-color); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+/* --- Header --- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 10%;
+    background: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    color: var(--text-primary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.navbar a {
+    display: inline-block;
+    font-size: 1.1rem;
+    color: var(--text-secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+    transition: color var(--transition-speed);
+}
+.navbar a:hover,
+.navbar a.active {
+    color: var(--accent-color);
+}
+
+/* --- Home Section --- */
+.home {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 70px 10% 0;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    opacity: 0;
+    animation: slide-in 1s ease-out forwards;
+}
+.home-content h3:nth-of-type(1) {
+    animation-delay: 0.5s;
+}
+.home-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin: 0.5rem 0;
+    opacity: 0;
+    animation: slide-in 1s ease-out forwards;
+    animation-delay: 0.8s;
+}
+.home-content h3:nth-of-type(2) {
+    margin-bottom: 2rem;
+    animation-delay: 1.1s;
+}
+.home-content h3 .multiple-text {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px rgba(var(--accent-color-rgb), 0.5);
+}
+.home-content p {
+    font-size: 1.1rem;
+    color: var(--text-secondary-color);
+    line-height: 1.8;
+    opacity: 0;
+    animation: slide-in 1s ease-out forwards;
+    animation-delay: 1.4s;
+}
+
+.social-media {
+    margin: 2.5rem 0 3rem; /* Más espaciado */
+    opacity: 0;
+    animation: slide-in 1s ease-out forwards;
+    animation-delay: 1.7s;
+}
+
+.social-media a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid var(--text-secondary-color);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: var(--text-secondary-color);
+    text-decoration: none;
+    margin-right: 15px; /* Espaciado entre iconos */
+    transition: all var(--transition-speed);
+}
+.social-media a:hover {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px rgba(var(--accent-color-rgb), 0.5);
+    transform: translateY(-5px);
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background: var(--accent-color);
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(var(--accent-color-rgb), 0.3);
+    font-size: 1.1rem;
+    color: var(--btn-text-color);
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition: all var(--transition-speed);
+    opacity: 0;
+    animation: slide-in 1s ease-out forwards;
+    animation-delay: 2s;
+}
+.btn:hover {
+    box-shadow: 0 0 30px rgba(var(--accent-color-rgb), 0.6);
+    transform: translateY(-3px);
+}
+
+.home-img {
+    width: 450px;
+    height: 450px;
+    transform-style: preserve-3d;
+    opacity: 0;
+    animation: zoom-in 1s ease-out forwards;
+    animation-delay: 1.5s;
+}
+.home-img img {
+    width: 100%;
+    border-radius: 50%;
+    animation: floatImage 4s ease-in-out infinite;
+    animation-delay: 2.5s;
+}
+
+/* Animaciones */
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes floatImage {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+/* Responsividad */
+@media (max-width: 992px) {
+    .header {
+        padding: 20px 5%;
+    }
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 120px 5% 50px;
+    }
+    .home-content h1 {
+        font-size: 3rem;
+    }
+    .home-content h3 {
+        font-size: 1.8rem;
+    }
+    .home-img {
+        width: 300px;
+        height: 300px;
+        margin-bottom: 2rem;
+    }
+    .social-media {
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        display: none;
+    }
+}
